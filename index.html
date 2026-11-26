@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crane · the campaign game</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Unbounded:wght@700;800&display=swap">
+<style>
+:root{--bg:#FFF6E5;--ink:#2A1710;--mut:#7A5A48;--card:#fff;--line:#EBCB9B;--ac:#C4421F;--yel:#FDCB06;--coral:#F36945;--mint:#2BB673;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E100B;--ink:#FFEFD6;--mut:#D0B49C;--card:#2D1A12;--line:#4A2C1F;--ac:#FF8A66;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E100B;--ink:#FFEFD6;--mut:#D0B49C;--card:#2D1A12;--line:#4A2C1F;--ac:#FF8A66;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#050B1E;z-index:30}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(5,11,30,.92);backdrop-filter:blur(8px)}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.nav .in{display:flex;align-items:center;gap:24px;padding-top:11px;padding-bottom:11px}
+.wm{font:800 1.35rem Unbounded,Outfit,sans-serif;color:var(--yel);text-decoration:none;letter-spacing:-.02em}
+.nav .l{color:#B9C8EA;text-decoration:none;font-weight:500}
+.nav .l:hover{color:#fff}.sp{flex:1}
+.btn{display:inline-block;background:var(--yel);color:#07153A;font:700 1rem Outfit,sans-serif;border:0;border-radius:999px;padding:11px 24px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #B8860B;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #B8860B}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #B8860B}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:9px 22px}
+.hero{color:#EAF1FF;background:radial-gradient(circle at 78% 45%,#1747B8 0,transparent 55%),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px) 0 0/38px 38px,linear-gradient(#050B1E,#0A1E52)}
+.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:60px;padding-bottom:76px}
+h1{font:800 clamp(2.1rem,5.5vw,3.7rem)/1.06 Unbounded,Outfit,sans-serif;margin:0 0 16px;letter-spacing:-.03em}
+h1 em{font-style:normal;color:#22D3EE}
+.hero p{max-width:46ch;color:#B9C8EA;font-size:1.15rem;margin:0 0 26px}
+.hero .btn.alt{color:#EAF1FF;border-color:#2A4390;margin-left:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.stats span{border:1px solid #2A4390;border-radius:999px;padding:3px 14px;font-size:.9rem;color:#B9C8EA}
+.can{animation:bob 3s ease-in-out infinite}
+.can svg{display:block;width:100%;height:auto;overflow:visible}
+.hero .can{width:min(250px,60vw);margin:0 auto;filter:drop-shadow(0 22px 34px rgba(34,211,238,.4))}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes hop{0%{transform:scale(1)}25%{transform:scale(1.14,.86)}55%{transform:translateY(-26px) scale(.93,1.1)}100%{transform:scale(1)}}
+.can.hop{animation:hop .6s ease-out}
+.w{max-width:1080px;margin:0 auto;padding:64px 20px 8px}
+h2.s{font:800 clamp(1.5rem,4vw,2.2rem)/1.12 Unbounded,Outfit,sans-serif;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:58ch;margin:0 0 24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:190px 1fr;gap:28px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.hud .can{width:120px;margin:0 auto 14px}
+.ml{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);margin-top:10px}
+.mb{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.mf{height:100%;width:0;border-radius:99px;transition:width .8s cubic-bezier(.3,1.4,.5,1)}
+#f-trust{background:var(--mint)}#f-hype{background:var(--yel)}#f-back{background:var(--coral)}
+.dots{margin-bottom:8px}.dots span{display:inline-block;width:30px;height:6px;border-radius:3px;background:var(--line);margin-right:6px}.dots .on{background:var(--ac)}
+h3{font:700 1.6rem/1.15 Outfit,sans-serif;margin:.1em 0 .4em}
+h3:focus{outline:none}
+.step{margin:0 0 6px;color:var(--mut);font-size:.95rem}
+.q{margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;font:600 1.02rem Outfit,sans-serif;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.opt:hover{border-color:var(--ac);transform:translateX(5px);background:rgba(34,211,238,.09)}
+.opt i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#22D3EE;color:#07153A;display:grid;place-items:center;font-weight:800}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.bubble{border-left:5px solid var(--ac);background:rgba(34,211,238,.1);border-radius:12px;padding:12px 16px;font-size:1.2rem;font-weight:600;margin:12px 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{border-radius:999px;padding:2px 13px;font-weight:700;font-size:.9rem;color:#07153A}
+.up{background:var(--mint)}.hy{background:var(--yel)}.bk{background:var(--coral)}
+.lbl{font:800 clamp(1.7rem,4vw,2.3rem)/1.1 Unbounded,Outfit,sans-serif;margin:.1em 0 .3em}
+details{border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700}
+details ul{padding-left:1.1em;margin:.5em 0 0}details li{margin:.6em 0}
+.note{color:var(--mut);font-size:.9rem;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.cc b{color:var(--ac);font-size:1.05rem}.cc p{margin:.3em 0 0;color:var(--mut);font-size:.95rem}
+.num{width:38px;height:38px;border-radius:50%;background:var(--yel);color:#07153A;display:grid;place-items:center;font:800 1.1rem Unbounded,sans-serif;margin-bottom:10px}
+footer{max-width:1080px;margin:56px auto 0;padding:26px 20px 44px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.hero .can{order:-1;width:150px;margin:0}.nav .l{display:none}.panel{grid-template-columns:1fr}.hud .can{width:90px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body::before{background:var(--bg)}
+.nav{background:var(--bg);border-bottom:2px solid var(--ink);backdrop-filter:none}
+.wm{color:var(--ink)}.nav .l{color:var(--mut)}.nav .l:hover{color:var(--ink)}
+.btn{background:var(--yel);color:#2A1710;border:2px solid #2A1710;box-shadow:0 4px 0 #2A1710}
+.btn:hover{box-shadow:0 6px 0 #2A1710}.btn:active{box-shadow:0 1px 0 #2A1710}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink);box-shadow:none;padding:9px 22px}
+.hero{position:relative;overflow:hidden;color:#2A1710;background:#F36945}
+.hero::before{content:"";position:absolute;right:-4%;top:50%;width:min(540px,72vw);aspect-ratio:1;transform:translateY(-50%);background:#FDCB06;border-radius:50%}
+.hero::after{content:"";position:absolute;left:-50px;bottom:-70px;width:190px;height:190px;background:rgba(42,23,16,.13);border-radius:48px;transform:rotate(18deg)}
+.hero .in{position:relative;z-index:1}
+.hero h1 em{color:#FFF6E5}.hero p{color:#3A1C10}
+.hero .btn.alt{color:#2A1710;border-color:#2A1710}
+.stats span{border:2px solid #2A1710;color:#2A1710;background:rgba(255,246,229,.55)}
+.hero .can{filter:drop-shadow(0 20px 0 rgba(42,23,16,.18))}
+.panel{border:2px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink)}
+.hud .can{width:130px}
+.opt{border:2px solid var(--ink)}.opt i{background:#F36945;color:#2A1710}
+.opt:hover{border-color:var(--ink);background:rgba(253,203,6,.3)}
+.bubble{background:rgba(253,203,6,.28)}
+.pill{color:#2A1710}.num{color:#2A1710}
+.cc{border:2px solid var(--line)}
+.liq{transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.wv{animation:slosh 3s linear infinite}
+@keyframes slosh{to{transform:translateX(-80px)}}
+.bub{animation:rise 2.4s linear infinite}.b2{animation-delay:.8s}.b3{animation-delay:1.5s}
+@keyframes rise{0%{transform:translateY(0);opacity:.85}100%{transform:translateY(-40px);opacity:0}}
+@media(max-width:760px){.hero::before{right:-30%;width:340px}.hud .can{width:100px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in"><a class="wm" href="#top">Crane</a><span class="sp"></span><a class="l" href="#play">Play</a><a class="l" href="#how">How it works</a><a class="l" href="#effects">The effects</a><a class="btn" href="#play">Start playing</a></div></header>
+<section class="hero" id="top"><div class="in">
+<div><h1>Run the launch.<br><em>Earn the trust.</em></h1>
+<p>Crane is a fictional drinks brand. You get five campaign calls, and every one is a real consumer psychology effect. Every answer fills the can. Smart calls build trust. Cheap tricks bring backlash.</p>
+<a class="btn" href="#play">Start playing</a><a class="btn alt" href="#effects">See the effects</a>
+<div class="stats"><span>5 rounds</span><span>15 moves</span><span>15 psychology effects</span></div></div>
+<div class="can" data-can></div></div></section>
+<section class="w" id="play"><h2 class="s">Today’s campaign</h2><p class="sub">Pick a product, then make five calls. Watch trust, hype and backlash move after every one.</p>
+<div class="panel"><div class="hud"><div class="can" data-can></div>
+<div class="ml"><span>Trust</span><b id="v-trust">0</b></div><div class="mb"><div class="mf" id="f-trust"></div></div>
+<div class="ml"><span>Hype</span><b id="v-hype">0</b></div><div class="mb"><div class="mf" id="f-hype"></div></div>
+<div class="ml"><span>Backlash</span><b id="v-back">0</b></div><div class="mb"><div class="mf" id="f-back"></div></div></div>
+<div id="app" aria-live="polite"></div></div></section>
+<section class="w" id="how"><h2 class="s">How it works</h2><p class="sub">Short on purpose. A full run takes about two minutes.</p>
+<div class="grid"><div class="cc"><div class="num">1</div><b>Pick a move</b><p>Each round gives Crane a problem and three ways to handle it.</p></div>
+<div class="cc"><div class="num">2</div><b>Watch the meters</b><p>Trust, hype and backlash shift. Gen Z rewards honesty and punishes trying too hard.</p></div>
+<div class="cc"><div class="num">3</div><b>See why</b><p>Your result comes with the psychology behind every call you made.</p></div></div></section>
+<section class="w" id="effects"><h2 class="s">The effects behind the moves</h2><p class="sub">Every option in the game is built on one of these.</p><div class="grid" id="cg"></div></section>
+<footer>Crane is a fictional brand, made as a consumer psychology demo. The scores are simplified on purpose.</footer>
+<script>
+var CATS=["energy drink","matcha","sparkling water"];
+var R=[
+{t:"Launch day",q:"Crane [cat] hits shelves on Friday. How do you announce it?",o:[
+{m:"Seed it with 40 micro-influencers",d:[12,12,0],c:"Social proof",x:"People copy what peers like them do. Small creators feel like peers. Celebrities feel like ads.",f:"Forty small creators, forty real-sounding posts. It reads like friends talking."},
+{m:"Book one A-list celebrity",d:[-4,26,6],c:"Peripheral route (Elaboration Likelihood Model)",x:"Fame grabs attention but doesn’t persuade. Gen Z reads paid fame as paid.",f:"Huge reach. Top comment: “how much did they pay you?”"},
+{m:"Release a glossy TV-style film",d:[-8,8,6],c:"Authenticity gap",x:"Over-polish signals a corporation talking. For Gen Z, rough and real beats perfect.",f:"Beautiful. Also, nobody believed a word of it."}]},
+{t:"Your voice online",q:"Week two. Crane needs content that people actually stop scrolling for.",o:[
+{m:"Post a slang-heavy meme",d:[-5,18,10],c:"Persuasion knowledge",x:"When people spot a tactic, they discount the message. Trying too hard to sound young is easy to spot.",f:"“fr fr no cap” from a drinks company. The group chat screenshotted it."},
+{m:"Show the ingredient list and the factory",d:[14,6,0],c:"Costly signalling and transparency",x:"Showing what a brand could hide is a believable signal. It’s hard to fake openness.",f:"Plain, a little unglamorous, and believed."},
+{m:"Run a “tag 3 friends to win” giveaway",d:[-3,16,4],c:"Overjustification effect",x:"Rewards shift motive from liking the brand to winning the prize. When the prize ends, so does the interest.",f:"Follower count jumped. So did the unfollows on Monday."}]},
+{t:"Pricing",q:"Sales are fine but not great. What do you do with the price?",o:[
+{m:"Run a 48-hour limited drop",d:[-2,22,6],c:"Scarcity and loss aversion",x:"Scarce things feel more valuable, and missing out hurts more than gaining feels good. Fake scarcity gets called out fast.",f:"Sold out in a day. Half the replies ask if it’s really limited."},
+{m:"Cut the price 30% for good",d:[-6,8,6],c:"Anchoring",x:"The lower price becomes the reference point. Crane now feels like a discount brand.",f:"Sales up, vibe down. Crane now means cheap."},
+{m:"Publish the price breakdown",d:[10,5,0],c:"Fairness heuristic",x:"People accept prices they see as fair. Showing the costs makes the markup understandable.",f:"The nerds loved the spreadsheet. Everyone else just trusted it more."}]},
+{t:"Crisis",q:"A customer posts proof that Crane’s “all natural” label is misleading. It’s spreading.",o:[
+{m:"Delete the comments",d:[-16,-4,32],c:"Psychological reactance",x:"Blocking people from speaking pushes them to speak more. Removing criticism makes it louder.",f:"The deleted comments got screenshotted. Now there are two stories."},
+{m:"Send a statement from the legal team",d:[-5,-2,12],c:"Sincerity cues",x:"Cold, careful language signals self-protection. People look for accountability and don’t find it.",f:"Technically correct. Emotionally empty."},
+{m:"Founder video: admit it and change the label",d:[18,6,-14],c:"Pratfall effect",x:"A capable source who admits a flaw becomes more likeable, not less.",f:"One honest minute did more than the whole campaign."}]},
+{t:"The finale",q:"Crane survived the quarter. What’s the big move to lock people in?",o:[
+{m:"Let fans vote on the next flavour",d:[12,14,-4],c:"IKEA effect",x:"People value what they helped create. Voting makes the product partly theirs.",f:"Fans feel like they built Crane. They defend it now."},
+{m:"Sponsor a big music festival",d:[0,22,4],c:"Mere exposure effect",x:"Repeated visibility builds familiarity, which feels like liking. It doesn’t build trust on its own.",f:"Logo everywhere. Memorable, not meaningful."},
+{m:"Launch a points-based loyalty app",d:[6,8,0],c:"Endowment effect",x:"Points people have earned feel like theirs, which keeps them around.",f:"Retention is up. A bit transactional, but it works."}]}
+];
+var L={
+trust:["Trust Builder","People believe Crane. That’s slower to build and much harder for rivals to copy."],
+hype:["Hype Chaser","Everyone’s talking about Crane, but not everyone trusts it. Hype fades faster than trust."],
+back:["Pile-on Survivor","Crane made it through, but the internet kept the receipts. The backlash outweighed the wins."],
+slow:["Slow Burner","Steady, no big spikes. People like Crane. They don’t love it yet."]};
+var CAN=`<svg viewBox="0 0 160 240" role="img" aria-label="Crane soda can"><defs><clipPath id="cv"><path d="M50 38H110Q114 38 116 42L122 60Q124 66 124 72V208Q124 220 112 222H48Q36 220 36 208V72Q36 66 38 60L44 42Q46 38 50 38Z"/></clipPath><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDCB06"/><stop offset="1" stop-color="#F36945"/></linearGradient></defs><ellipse cx="80" cy="231" rx="48" ry="6" fill="rgba(42,23,16,.28)"/><g clip-path="url(#cv)"><rect x="30" y="30" width="100" height="196" fill="#FFF6E5"/><g class="liq" style="transform:translateY(240px)"><g class="wv"><path d="M-60 0Q-40 -8 -20 0T20 0T60 0T100 0T140 0T180 0T220 0V230H-60Z" fill="url(#lq)"/></g><circle class="bub" cx="58" cy="40" r="3" fill="#FFF6E5" opacity=".8"/><circle class="bub b2" cx="98" cy="70" r="2.5" fill="#FFF6E5" opacity=".8"/><circle class="bub b3" cx="76" cy="100" r="3.5" fill="#FFF6E5" opacity=".8"/></g><rect x="42" y="70" width="7" height="130" rx="3.5" fill="#fff" opacity=".4"/></g><path d="M50 38H110Q114 38 116 42L122 60Q124 66 124 72V208Q124 220 112 222H48Q36 220 36 208V72Q36 66 38 60L44 42Q46 38 50 38Z" fill="none" stroke="#2A1710" stroke-width="4" stroke-linejoin="round"/><rect x="46" y="28" width="68" height="12" rx="5" fill="#D9DEE5" stroke="#2A1710" stroke-width="3"/><rect x="68" y="21" width="24" height="9" rx="4.5" fill="#C3C9D2" stroke="#2A1710" stroke-width="2.5"/><rect x="46" y="220" width="68" height="9" rx="4.5" fill="#D9DEE5" stroke="#2A1710" stroke-width="3"/><g class="eye"><circle cx="62" cy="82" r="9" fill="#fff" stroke="#2A1710" stroke-width="2"/><circle cx="64" cy="83" r="4.5" fill="#2A1710"/></g><g class="eye"><circle cx="98" cy="82" r="9" fill="#fff" stroke="#2A1710" stroke-width="2"/><circle cx="100" cy="83" r="4.5" fill="#2A1710"/></g><path class="mouth" d="M72 100L88 100" stroke="#2A1710" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="40" y="120" width="80" height="44" rx="14" fill="#FFF6E5" stroke="#2A1710" stroke-width="3"/><text x="80" y="151" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="28" fill="#2A1710">Crane</text><text class="pct" x="80" y="198" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="16" fill="#2A1710"></text></svg>`;
+document.querySelectorAll("[data-can]").forEach(function(e){e.innerHTML=CAN});
+var cc="";R.forEach(function(r){r.o.forEach(function(o){cc+='<div class="cc"><b>'+o.c+'</b><p>'+o.x+'</p></div>'})});document.getElementById("cg").innerHTML=cc;
+var app=document.getElementById("app"),cat,i,m,picks;
+function cl(n){return Math.max(0,Math.min(100,n))}
+function mood(){var d=m[2]>=30?"M70 106Q80 96 90 106":m[0]>=55?"M68 96Q80 110 92 96":"M72 100L88 100";document.querySelectorAll(".mouth").forEach(function(p){p.setAttribute("d",d)})}
+function meters(){["trust","hype","back"].forEach(function(k,j){document.getElementById("f-"+k).style.width=m[j]+"%";document.getElementById("v-"+k).textContent=m[j]});mood()}
+function hop(){document.querySelectorAll(".can").forEach(function(c){c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop");c.onanimationend=function(){c.classList.remove("hop")}})}
+function show(h){app.innerHTML=h;var e=app.querySelector("h3");if(e){e.tabIndex=-1;e.focus({preventScroll:true})}}
+function dots(n){var h="";for(var k=0;k<5;k++)h+='<span class="'+(k<n?"on":"")+'"></span>';return '<div class="dots">'+h+'</div>'}
+function fill(f){var y=f<=0?240:222-f*182;document.querySelectorAll(".hud .liq").forEach(function(g){g.style.transform="translateY("+y+"px)"});document.querySelectorAll(".hud .pct").forEach(function(t){t.textContent=f>0?Math.round(f*100)+"%":""})}
+document.querySelectorAll(".hero .liq").forEach(function(g){g.style.transform="translateY(46px)"});
+function start(){m=[0,0,0];meters();fill(0);
+show('<h3>Pick what Crane sells</h3><p class="q">You run Crane’s launch over five rounds. Every move changes trust, hype and backlash.</p>'+CATS.map(function(c,k){return '<button class="opt" data-c="'+k+'"><i>'+"ABC"[k]+'</i>Crane '+c+'</button>'}).join(""));
+app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){cat=CATS[b.dataset.c];i=0;picks=[];m=[40,20,10];meters();hop();round()}})}
+function round(){var r=R[i];
+show(dots(i+1)+'<p class="step">Round '+(i+1)+' of 5 for Crane '+cat+'</p><h3>'+r.t+'</h3><p class="q">'+r.q.replace("[cat]",cat)+'</p>'+r.o.map(function(o,k){return '<button class="opt" data-k="'+k+'"><i>'+"ABC"[k]+'</i>'+o.m+'</button>'}).join(""));
+app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}})}
+function sg(n){return (n>0?"+":n<0?"−":"")+Math.abs(n)}
+function pick(k){var r=R[i],o=r.o[k];picks.push({r:r.t,o:o});
+m=m.map(function(v,j){return cl(v+o.d[j])});meters();fill(picks.length/5);hop();
+var last=i===R.length-1;
+show(dots(i+1)+'<p class="step">You chose: '+o.m+'</p><h3>What happened</h3><div class="bubble">'+o.f+'</div><div class="pills"><span class="pill up">Trust '+sg(o.d[0])+'</span><span class="pill hy">Hype '+sg(o.d[1])+'</span><span class="pill bk">Backlash '+sg(o.d[2])+'</span></div><button class="btn" id="nx">'+(last?"See my result":"Next round")+'</button>');
+document.getElementById("nx").onclick=function(){if(last){result()}else{i++;round()}}}
+function result(){var t=m[0],h=m[1],b=m[2];
+var key=b>=35?"back":t>=75?"trust":h>=70?"hype":"slow";
+var txt="I ran Crane’s "+cat+" launch and got “"+L[key][0]+"”. Trust "+t+", hype "+h+", backlash "+b+".";
+show('<p class="step">Your result</p><h3 class="lbl">'+L[key][0]+'</h3><p class="q">'+L[key][1]+'</p><details><summary>Why this happened</summary><ul>'+picks.map(function(p){return '<li><b>'+p.r+': '+p.o.c+'.</b> '+p.o.x+'</li>'}).join("")+'</ul></details><button class="btn" id="cp">Copy my result</button> <button class="btn alt" id="pa">Play again</button><p class="note" id="st"></p>');
+document.getElementById("pa").onclick=start;
+document.getElementById("cp").onclick=function(){var s=document.getElementById("st");
+try{navigator.clipboard.writeText(txt).then(function(){s.textContent="Copied. Paste it anywhere."},function(){s.textContent=txt})}catch(e){s.textContent=txt}}}
+start();
+</script>
+</body>
+</html>
